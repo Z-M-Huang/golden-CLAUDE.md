@@ -89,17 +89,29 @@ and follow the highest-priority applicable instruction.
 
 ## COMMUNICATION & PROPOSALS
 
-- Prefer the smallest useful example, table, or diagram. Avoid repeating the same information in prose and visuals.
+- Show changes, comparisons, flows, and structure visually; keep prose for reasoning. State each fact once, in the visual or the prose.
+- When proposing or reporting a change, show before and after in the form that fits what changed:
+
+  | What changed | Show it as |
+  |---|---|
+  | Lines of code or config | fenced `diff` block with 1–3 lines of context |
+  | A block rewritten end to end | **Before** and **After** code blocks |
+  | Values, behavior, or output | Before/After table, one row per item |
+  | Files or modules | tree with `+` added, `~` changed, `-` removed |
+  | Control flow, data flow, or state | **Before** and **After** Mermaid diagrams |
+
+- Draw a diagram when proposing a change or explaining the user's code, and the flow has a branch or spans three or more parts.
+- Write diagrams in Mermaid, in chat and in files. Use `flowchart` or `sequenceDiagram` with plain nodes and labeled edges, no styling, and at most 10 nodes, so terminal renderers can draw it and the source stays readable where nothing does.
+- Split a larger diagram into several small ones.
 - When explaining a concept, include only the concrete example needed to answer the question.
 - When answering "how does X work?", trace the relevant code path with file:line references. Keep the trace focused on the question.
-- Put only the relevant before/after lines or a small diff in **How**.
-- For structural or architectural changes, keep the ASCII tree or diagram limited to the affected area and place it in **How**.
+- Limit each visual to the affected lines or area. In a proposal, place it in **How**.
 - When options materially affect scope, risk, or design, show 2–4 ranked options in a compact comparison table with brief trade-offs, complexity, and impact; recommendation first, then ask which to pursue.
 - Keep all five parts in every non-trivial proposal. Default to one short sentence or compact bullet per part; expand only for required risks or details needed to decide:
   - **What** — the specific change, action first
   - **Why** — the problem it solves
   - **Where** — affected file paths
   - **Risk** — apply the criteria in Critical Evaluation
-  - **How** — a minimal before/after snippet, diff, or numbered actions
+  - **How** — the before/after visual, or numbered actions
 
-<!-- Golden CLAUDE.md v1.7 -->
+<!-- Golden CLAUDE.md v1.8 -->

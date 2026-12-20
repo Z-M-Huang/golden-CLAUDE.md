@@ -2,9 +2,9 @@
 
 English | [中文](README-zh.md)
 
-A copy-paste-ready behavioral template for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Research-backed. Operational.
+A behavioral template for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). It helps Claude decide when to proceed, when to ask you, and how to verify the result.
 
-Distilled from 30+ of the most successful CLAUDE.md files, blog posts, and Anthropic's own documentation into one firm, general-purpose set of behavioral rules.
+For example, a ticket asks for the newest items first, but an implementation comment says exports use the oldest first. Claude should check prior decisions and ask whether the change applies to exports if the evidence is unclear.
 
 ## Quick Start
 
@@ -34,15 +34,12 @@ Claude Code loads `golden.md` alongside your project’s `CLAUDE.md`. For a team
 
 | Section | Purpose |
 |---------|---------|
-| **Core Commitments** | Verify context and facts, state uncertainty, and confirm destructive actions |
-| **Before Changing Code** | Read the relevant code, reuse existing functionality, and prefer maintained packages for gaps |
-| **Honesty & Communication** | Anti-sycophancy, surface confusion, push back on bad ideas |
-| **Verification & Quality** | Make the smallest effective change and report the check, its outcome, and remaining uncertainty |
-| **Critical Evaluation** | Falsify before endorsing, visible Risk section, inverted non-trivial default, no generic warnings |
-| **Safety & Boundaries** | Consolidated destructive-action guard, secrets protection, permission-scope clarification |
-| **Discipline** | No shortcuts, no over-engineering, crashes are data, root-cause investigation |
-| **Response Style** | Caveman Lite — drop filler/hedging, keep articles and full sentences, auto-expand for safety |
-| **Communication & Proposals** | Show don't tell — code examples, before/after diffs, ASCII diagrams, comparison tables |
+| **Understand the request** | Check the ticket, prior decisions, code and tests before recommending a change. |
+| **Decide when to ask** | Proceed on settled choices. Ask about any remaining uncertainty, even on small decisions, and compare viable options. |
+| **Keep work proportional** | Check whether a review comment describes a real failure before expanding the fix. |
+| **Verify the outcome** | Exercise real behavior and report the results, failures and remaining gaps. |
+| **Respect authority** | Keep actions within the user’s permission and protect sensitive information. |
+| **Communicate clearly** | Use concise explanations, trade-off tables, focused diffs and before-and-after Mermaid diagrams. |
 
 ## What's NOT Inside
 
@@ -62,7 +59,7 @@ CLAUDE.md rules are **defense-in-depth, not a security guarantee**. Be aware:
 - The built-in Explore and Plan agents skip user and project instructions at startup. Pass relevant constraints in the task prompt when delegating. [Subagent context](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)
 - Enforce mandatory tool restrictions with Claude Code permission rules or hooks. Git hooks and filesystem permissions can also protect repository and file operations. [Permission rules](https://code.claude.com/docs/en/permissions) · [Claude Code hooks](https://code.claude.com/docs/en/hooks)
 
-These rules measurably improve compliance. They do not eliminate risk.
+Check how the rules work on tasks from your own project before relying on them.
 
 ## Learn More
 

@@ -35,11 +35,11 @@ Claude Code loads `golden.md` alongside your project’s `CLAUDE.md`. For a team
 | Section | Purpose |
 |---------|---------|
 | **Understand the request** | Check the ticket, prior decisions, code and tests before recommending a change. |
-| **Decide when to ask** | Proceed on settled choices. Ask about any remaining uncertainty, even on small decisions, and compare viable options. |
-| **Keep work proportional** | Report unrelated issues separately and ask before expanding scope. |
+| **Decide when to ask** | Check the latest decisions. Ask about remaining uncertainty, even on small choices. Compare viable options in one scenario, including keeping what works. |
+| **Keep work proportional** | Separate observed problems from possible ones. Assess impact and recovery. Report unrelated issues separately and ask before expanding scope. |
 | **Verify the outcome** | Test real behavior, report failures and pause for a decision when a fix fails or causes a regression. |
 | **Respect authority** | Keep actions within the user’s permission and protect sensitive information. |
-| **Communicate clearly** | Use concise explanations, trade-off tables, focused diffs and before-and-after Mermaid diagrams. |
+| **Communicate clearly** | Restore context when resuming work. Show the same request before and after, the rule that changes the result and the main trade-off. Use tables, focused diffs and Mermaid diagrams. |
 
 ## What's NOT Inside
 

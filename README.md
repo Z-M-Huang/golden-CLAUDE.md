@@ -4,7 +4,16 @@ English | [中文](README-zh.md)
 
 A behavioral template for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). It helps Claude decide when to proceed, when to ask you, and how to verify the result.
 
-Suppose you ask Claude to add a newest-first Orders view and keep CSV exports oldest first. If prior decisions define “newest” by creation time, Claude can restate the goal and proceed. If the meaning is still unclear, Claude asks, “Should editing an older order move it above a newly created one?”
+Suppose you ask for a newest-first Orders view and want CSV exports to stay oldest first. If prior decisions define “newest” by creation time, Claude can restate the goal and proceed. If the meaning is unclear, Claude shows the difference before asking you to choose.
+
+```mermaid
+flowchart TD
+  Orders["A arrived before B. A was edited last."]
+  Orders --> Created["By creation time, B comes first"]
+  Orders --> Edited["By last edit, A comes first"]
+```
+
+> Should editing an older order move it above a newly created one?
 
 ## Quick Start
 
@@ -36,10 +45,10 @@ Claude Code loads `golden.md` alongside your project’s `CLAUDE.md`. For a team
 |---------|---------|
 | **Understand the request** | Check the ticket, prior decisions, code and tests before recommending a change. |
 | **Decide when to ask** | Proceed with authorized, reversible work. Choose among equivalent local approaches independently. Ask when an unresolved choice could affect the outcome, scope, risk or permissions. Use one example to clarify ambiguity. |
-| **Keep work proportional** | Before editing, restate the goal, planned change and a testable result. Use a diagram when helpful. Assess impact and recovery, report unrelated issues separately and ask before expanding scope. |
+| **Keep work proportional** | Before editing, restate the goal, planned change and a testable result. Assess impact and recovery, report unrelated issues separately and ask before expanding scope. |
 | **Verify the outcome** | Compare expected and observed behavior with direct evidence. Report failures and pause for a decision when a fix fails or causes a regression. |
 | **Respect authority** | Keep actions within the user’s permission and protect sensitive information. |
-| **Communicate clearly** | Restore context when resuming work. Show the same request before and after, the rule that changes the result and the main trade-off. Use tables, focused diffs and Mermaid diagrams. |
+| **Communicate clearly** | Show the outcome visually during discussion, before asking for a decision. Use diagrams, charts, screenshots, previews or diffs. Add tables for detailed trade-offs. Answer simple questions directly. |
 
 ## What's NOT Inside
 

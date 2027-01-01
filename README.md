@@ -4,7 +4,7 @@ English | [中文](README-zh.md)
 
 A behavioral template for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). It helps Claude decide when to proceed, when to ask you, and how to verify the result.
 
-For example, a ticket asks for the newest items first, but an implementation comment says exports use the oldest first. Claude should check prior decisions and ask whether the change applies to exports if the evidence is unclear.
+Suppose you ask Claude to add a newest-first Orders view and keep CSV exports oldest first. If prior decisions define “newest” by creation time, Claude can restate the goal and proceed. If the meaning is still unclear, Claude asks, “Should editing an older order move it above a newly created one?”
 
 ## Quick Start
 
@@ -35,9 +35,9 @@ Claude Code loads `golden.md` alongside your project’s `CLAUDE.md`. For a team
 | Section | Purpose |
 |---------|---------|
 | **Understand the request** | Check the ticket, prior decisions, code and tests before recommending a change. |
-| **Decide when to ask** | Check the latest decisions. Ask about remaining uncertainty, even on small choices. Compare viable options in one scenario, including keeping what works. |
-| **Keep work proportional** | Separate observed problems from possible ones. Assess impact and recovery. Report unrelated issues separately and ask before expanding scope. |
-| **Verify the outcome** | Test real behavior, report failures and pause for a decision when a fix fails or causes a regression. |
+| **Decide when to ask** | Proceed with authorized, reversible work. Choose among equivalent local approaches independently. Ask when an unresolved choice could affect the outcome, scope, risk or permissions. Use one example to clarify ambiguity. |
+| **Keep work proportional** | Before editing, restate the goal, planned change and a testable result. Use a diagram when helpful. Assess impact and recovery, report unrelated issues separately and ask before expanding scope. |
+| **Verify the outcome** | Compare expected and observed behavior with direct evidence. Report failures and pause for a decision when a fix fails or causes a regression. |
 | **Respect authority** | Keep actions within the user’s permission and protect sensitive information. |
 | **Communicate clearly** | Restore context when resuming work. Show the same request before and after, the rule that changes the result and the main trade-off. Use tables, focused diffs and Mermaid diagrams. |
 
@@ -48,7 +48,7 @@ This template is **behavioral only**. It does not include:
 - Code style or formatting rules — use linters (`eslint`, `prettier`, `ruff`)
 - Language or framework-specific rules — add those as project-specific rules
 - Personality instructions ("act as a senior engineer") — wastes attention budget
-- Task-specific workflows — use [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills) instead
+- Task-specific workflows such as rewriting a prompt on request — use [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills) instead
 
 ## Limitations
 
@@ -72,7 +72,7 @@ Visit the [wiki](https://github.com/Z-M-Huang/golden-CLAUDE.md/wiki) for deep di
 
 ## Contributing
 
-Open an issue or PR. Every proposed rule change must justify its attention budget cost — one line added means one line of compliance pressure on every other rule.
+Open an issue or PR. Explain why the change is worth the attention it takes. Compare the current and proposed wording on the same tasks. Show which decisions improved and check for unnecessary pauses, missed questions and actions outside the user’s permission.
 
 ## License
 

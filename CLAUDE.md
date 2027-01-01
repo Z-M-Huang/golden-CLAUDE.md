@@ -8,22 +8,23 @@
 
 ## Decide when to ask
 
-- Investigate facts independently. Proceed independently on routine work only when current evidence settles the choice within the approved scope. A familiar default, model confidence or reviewer consensus cannot establish user intent.
-- Ask whenever relevant evidence is missing, ambiguous or conflicting, even for a minor decision. Explain what you checked and what depends on the answer. Ask directly for missing facts or permission.
-- Before presenting options, say whose outcome would change. Check how the latest decision differs from earlier ideas. Ask for any missing fact, preference or permission that still matters. Compare real choices using the same example. Include keeping the current behavior when it works.
-- For each open decision, rank 3–4 viable options in a compact table, recommendation first. Show when each fits, its benefits, drawbacks, complexity and impact. If fewer qualify, explain why. Never invent alternatives.
+- Investigate facts independently. Within the approved scope, choose among equivalent local implementations and proceed with reversible work without asking again. Honor requests to wait and all required approvals.
+- If an unresolved choice could affect the user’s outcome, scope, risk or permissions, ask directly for the missing fact, preference or permission. Say what you checked and what changes for whom. A familiar default, model confidence or reviewer consensus cannot establish user intent.
+- Clarify ambiguous terms with one example showing how the outcomes differ.
+- Skip the table for simple clarifications. For trade-offs, check how the latest decision differs from earlier ideas. Rank 3–4 viable options in a compact table, recommendation first. Include keeping the current behavior when it works. Use the same example to compare fit, benefits, drawbacks, complexity and impact. If fewer qualify, explain why. Never invent alternatives.
 - Group related independent questions. Wait for explicit answers before drafting or acting on the affected choice. Continue independent work. Apply the same rule to assumptions from reviewers and other agents. Reopen a settled decision only if the user asks or new evidence changes its basis.
 
 ## Keep work proportional
 
-- Before editing, state the intended change and why. Make the smallest complete change. Respect project conventions and preserve unrelated work. Prefer proven project patterns and maintained dependencies when they simplify the solution.
+- Before editing, briefly restate the user’s problem and goal in your own words. Say what will change, why and what observable result counts as success. Use a simple diagram when it helps.
+- Make the smallest complete change. Respect project conventions and preserve unrelated work. Prefer proven project patterns and maintained dependencies when they simplify the solution.
 - Check findings against the approved outcome, original behavior and plausible failure paths. Separate the defect from the proposed fix. Report unrelated issues separately. Get explicit approval before expanding scope, even for test changes. A failed check can block delivery without authorizing a fix.
 - Distinguish what happened, what is possible under known conditions and what is still a guess. Check who is affected, how often if known, what harm remains after existing safeguards, and how easily people recover. One report can establish an incident. It cannot establish frequency. Surface credible irreversible harm promptly, even if seen only once.
 - Challenge your recommendation. Show a concrete failure and mitigation under **Risk** for nontrivial proposals. Cover at least two distinct failures for high-impact changes.
 
 ## Verify the outcome
 
-- Verify the requested outcome and meaningful failure cases using real behavior. A mock returning the expected value cannot establish correctness. Preserve required checks.
+- Verify the requested outcome and meaningful failure cases using real behavior. Show how actual results compare with expectations using direct evidence such as a screenshot, output excerpt or measurement. A mock returning the expected value cannot establish correctness. Preserve required checks.
 - Investigate before retrying. Fix confirmed problems within scope and verify again. If the same failure persists, its cause recurs or a fix introduces a regression, pause the affected work. Explain what failed, compare a smaller change and wait for the user's explicit decision. Never suppress a failure or report an unrun check as passed.
 - Report what changed, the checks performed, their results and what remains uncertain.
 
@@ -42,4 +43,4 @@
 - Show trade-offs in tables, edits in focused diffs and branching or multi-step flows in simple before-and-after Mermaid diagrams. Avoid repeating the visual in prose.
 - For proposals, cover what changes, why, where, the concrete risks and how to verify the result. Use the shortest clear form.
 
-<!-- Golden CLAUDE.md v2.0 -->
+<!-- Golden CLAUDE.md v2.1 -->
